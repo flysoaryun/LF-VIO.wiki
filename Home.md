@@ -21,7 +21,7 @@ For **large FoV** cameras, there are already many models. The **MEI camera model
   **IDL01~IDL02**: [**Baidu Yun**](https://pan.baidu.com/s/1FZZkPCdR3odSatULG772og), Code: khw2
 
 # Initialization for Large FoV camera
-* **Epipolar geometry** problem
+## * Epipolar geometry problem
 <img width="926" alt="Ev3" src="https://github.com/flysoaryun/LF-VIO/assets/36565779/008efa5d-a58a-4cbe-a93c-873f0ea4d924">
 
 **Problem formulation:** 
@@ -36,11 +36,12 @@ $`\mathbf{x}_1=\begin{bmatrix} \alpha_1 \\\beta_1 \\\gamma_1\end{bmatrix},\mathb
 Eigen::Matrix3d InitialEXRotation::compute_E_21(vector<Eigen::Vector3d> &bearings_1, vector<Eigen::Vector3d> &bearings_2)
 ```
 **Input:** bearings_1 and bearings_2
+
 **Output:** best_E
 
 
-* **Triangulation** problem
-* **Perspective-n-Point(PnP)** problem
+## * Triangulation problem
+## * Perspective-n-Point(PnP) problem
 ......
 
 # Optimization after initialization for Large FoV camera
