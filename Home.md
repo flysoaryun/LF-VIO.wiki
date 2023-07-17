@@ -47,7 +47,8 @@ Eigen::Matrix3d InitialEXRotation::compute_E_21(vector<Eigen::Vector3d> &bearing
 **Code:** 
 
 ```
-int MotionEstimator::recoverPose(Eigen::Matrix3d E, vector<Eigen::Vector3d> _points1, vector<Eigen::Vector3d> _points2, Matrix3d _R, Vector3d _t, vector<uchar> _mask)
+int MotionEstimator::recoverPose(Eigen::Matrix3d E, vector<Eigen::Vector3d> _points1, vector<Eigen::Vector3d> _points2,
+ Matrix3d _R, Vector3d _t, vector<uchar> _mask)
 ```
 **Input:** E, _points1, _points2
 
@@ -55,6 +56,28 @@ int MotionEstimator::recoverPose(Eigen::Matrix3d E, vector<Eigen::Vector3d> _poi
 
 
 ## * Triangulation problem
+![epipolarv2](https://github.com/flysoaryun/LF-VIO/assets/36565779/d0e51450-fcc5-49c0-95d1-8ba88ceefd0b)
+
+$`\lambda\begin{bmatrix} \alpha \\ \beta \\ \gamma\ \end{bmatrix}=\left[ R|t \right]\begin{bmatrix} x\\y\\z\\1 \end{bmatrix}`$
+
+let $`\textbf{u}=\begin{bmatrix} \alpha \\ \beta \\ \gamma\ \end{bmatrix}`$,$`\textbf{X}=\begin{bmatrix} x\\y\\z\\1 \end{bmatrix}`$
+
+$`\lambda \textbf{u}=\textbf{P}\textbf{X}`$ ,the left and right sides of the formula are cross-multiplied by $`\textbf{u}`$
+
+$`\left[ \textbf{u} \right]_\times\textbf{P}\textbf{X}=0 \Rightarrow \begin{bmatrix} 0&-\gamma &\beta\\ \gamma&0&-\alpha\\-\beta&\alpha&0 \end{bmatrix}\begin{bmatrix}\textbf{P}_1\\\textbf{P}_2\\\textbf{P}_3\end{bmatrix}\textbf{X}=0 `$
+
+$`\left\{\begin{matrix}\left(\beta\textbf{P}_3-\gamma\textbf{P}_2 \right)\textbf{X}=0\\ \left(\gamma\textbf{P}_1-\alpha\textbf{P}_3 \right)\textbf{X}=0\\ \left(\alpha\textbf{P}_2-\gamma\textbf{P}_1 \right)\textbf{X}=0 \end{matrix}\right.`$
+Since the first two formulas can lead to the third formula, **a point** has **two equations**.
+
+**Code:** 
+
+```
+void MotionEstimator::triangulatePoint(Eigen::Matrix<double, 3, 4> &Pose0, Eigen::Matrix<double, 3, 4> &Pose1,
+                                       const Vector3d &point0, const Vector3d &point1, Vector3d &point_3d)
+```
+**Input:** Pose0, Pose1, point0, point1
+
+**Output:** point_3d
 ## * Perspective-n-Point(PnP) problem
 ......
 
