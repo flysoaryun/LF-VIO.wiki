@@ -54,6 +54,29 @@ Eigen::Matrix3d InitialEXRotation::compute_E_21(vector<Eigen::Vector3d> &bearing
 
 ### Essential matrix E decomposition
 
+**Solve $`\mathbf{R}^{O_2}_{O_1}`$:**
+
+Since $` [\mathbf{t}^{O_2}_{O_1}]^\wedge `$ is a skew-symmetric matrix, $`[\mathbf{t}^{O_2}_{O_1}]^\wedge=k\mathbf{U}diag\left( 1,1,0\right)\mathbf{W}\mathbf{U}^T`$, where $`\mathbf{W} =\begin{bmatrix} 0&-1&0\\1&0 &0\\0 & 0&1\end{bmatrix}`$, $`\mathbf{U}`$ is orthogonal matrix, and $k$ is constant.
+
+Then, we have
+$`\mathbf{E}^{O_2}_{O_1}=\left[\mathbf{t}^{O_2}_{O_1}\right]^\wedge \mathbf{R}^{O_2}_{O_1}=\mathbf{U}diag\left( k,k,0\right)\mathbf{W}\mathbf{U}^T\mathbf{R}^{O_2}_{O_1}=\mathbf{U}\Sigma\mathbf{V}^T`$. 
+
+
+If $`k>0`$, $`\Sigma=diag\left( k,k,0\right)`$, $`\mathbf{R}^{O_2}_{O_1}=\mathbf{U}\mathbf{W}^T\mathbf{V}^T`$, 
+
+and if $`k<0`$, $`\Sigma=diag\left(-k,-k,0\right)`$, $`\mathbf{R}^{O_2}_{O_1}=\mathbf{U}\mathbf{W}\mathbf{V}^T`$.
+
+At this point, $`\mathbf{R}^{O_2}_{O_1}`$ has two solutions.
+
+**Solve $`\mathbf{t}^{O_2}_{O_1}`$:**
+
+$`\mathbf{E}^{O_2}_{O_1}\mathbf{t}^{O_2}_{O_1}=0`$
+We use the **SVD method** to solve this problem to promise $`||\mathbf{t}^{O_2}_{O_1}||=1`$. 
+
+At this point, $`\mathbf{t}^{O_2}_{O_1}`$ has two solutions.
+
+In summary, a total of **four corresponding situations** are shown **in the above figure**.
+
 **Code:** 
 
 ```
