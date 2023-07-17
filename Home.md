@@ -77,6 +77,12 @@ At this point, $`\mathbf{t}^{O_2}_{O_1}`$ has two solutions.
 
 In summary, a total of **four corresponding situations** are shown **in the above figure**.
 
+**In our paper**, yo select the correct solution, we use a method that chooses the $`\mathbf{R}^{O_2}_{O_1}`$ and $`\mathbf{t}^{O_2}_{O_1}`$ that **maximize** the number of feature point pairs while satisfying the condition that the dot product between the landmarks and the feature point is always positive.
+
+$`\begin{equation}
+    \overrightarrow{O_1P_1}\cdot \overrightarrow{\mathbf{x_1}}>0\ \&\&\ \overrightarrow{O_2P_1}\cdot \overrightarrow{\mathbf{x_2}}>0.
+\end{equation}`$
+
 **Code:** 
 
 ```
