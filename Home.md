@@ -124,6 +124,23 @@ void MotionEstimator::triangulatePoint(Eigen::Matrix<double, 3, 4> &Pose0, Eigen
 
 # Optimization after initialization for Large FoV camera
 * **Visual measurement** residual
+
+$`\begin{equation}
+\textbf{r}_c\left( \hat{\mathbf{z}}_l^{c_j},\chi \right)=\left[
+    \begin{array}{cc}
+\textbf{b}_1 & \textbf{b}_2
+    \end{array}
+\right]^T \cdot\left( \hat{\bar{\mathcal{P}}}_l^{c_j}-\frac{\mathcal{P}_l^{c_j}}{||\mathcal{P}_l^{c_j}||}\right),
+\end{equation}`$
+
+$`\begin{equation}
+\begin{aligned}
+{\mathcal{P}}_l^{c_j} = & \textbf{R}_b^c\bigg( \textbf{R}_w^{b_j}\bigg( \textbf{R}_{b_i}^w \bigg(  \textbf{R}_{c}^{b} \frac{1}{\lambda_d}\pi^{-1}_s\bigg({\begin{bmatrix}
+\hat{\bar{x}}_l^{c_i}\\\hat{\bar{y}}_l^{c_i}
+\end{bmatrix}}\bigg)\\
+& + {\textbf{p}_{c}^b} \bigg)+{\textbf{p}_{b_i}^w}-{\textbf{p}_{b_j}^w} \bigg)-{\textbf{p}_c^b} \bigg),
+\end{aligned}
+\end{equation}`$
 * Inertial Measurement Unit(IMU) residual
 * Marginalized residual
 
