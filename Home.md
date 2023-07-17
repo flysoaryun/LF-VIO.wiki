@@ -33,6 +33,16 @@ $`\mathbf{x}_1=\begin{bmatrix} \alpha_1 \\\beta_1 \\\gamma_1\end{bmatrix},\mathb
 
 $` \mathbf{E}^{O_2}_{O_1}=\left[\mathbf{t}^{O_2}_{O_1}\right]^\wedge \mathbf{R}^{O_2}_{O_1}`$
 
+let $`\mathbf{E}^{O_2}_{O_1}=\begin{bmatrix}E_{11},E_{12},E_{13}\\E_{21},E_{22},E_{23}\\E_{31},E_{32},E_{33}\end{bmatrix}`$
+
+$`\begin{equation}
+    \begin{bmatrix}\alpha_1\alpha_2&\alpha_1\beta_2 &\alpha_1\gamma_2&\beta_1\alpha_2&\beta_1\beta_2&\beta_1\gamma_2&\gamma_1\alpha_2&\gamma_1\beta_2 &\gamma_1\gamma_2\end{bmatrix}\begin{bmatrix}E_{11}\\E_{12}\\E_{13}\\E_{21}\\E_{22}\\E_{23}\\E_{31}\\E_{32}\\E_{33}\\\end{bmatrix}=0.
+\end{equation}`$
+
+**One pair of points** corresponds to **one equation**.
+
+Due to the lack of **scale constraints**, at least **eight pairs of points** are required. We use the **SVD method** to solve this problem.
+
 **Code:** 
 
 ```
