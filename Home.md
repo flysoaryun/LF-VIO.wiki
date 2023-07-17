@@ -22,7 +22,7 @@ For **large FoV** cameras, there are already many models. The **MEI camera model
 
 # Initialization for Large FoV camera
 ## * Epipolar geometry problem
-### Essential matrix E Acquisition
+### 1、Essential matrix E Acquisition
 <img width="926" alt="Ev3" src="https://github.com/flysoaryun/LF-VIO/assets/36565779/008efa5d-a58a-4cbe-a93c-873f0ea4d924">
 
 **Problem formulation:** 
@@ -52,7 +52,7 @@ Eigen::Matrix3d InitialEXRotation::compute_E_21(vector<Eigen::Vector3d> &bearing
 
 **Output:** best_E
 
-### Essential matrix E decomposition
+### 2、Essential matrix E decomposition
 
 **Solve $`\mathbf{R}^{O_2}_{O_1}`$:**
 
