@@ -119,11 +119,30 @@ void MotionEstimator::triangulatePoint(Eigen::Matrix<double, 3, 4> &Pose0, Eigen
 **Input:** Pose0, Pose1, point0, point1
 
 **Output:** point_3d
+
 ## * Perspective-n-Point(PnP) problem
 ......
 
+**Code:** 
+```
+double PnpSolver::compute_pose(Eigen::Matrix3d &R, Eigen::Vector3d &T)
+```
+
+## * Vision only SFM problem
+$`\begin{equation}
+\underset{\mathbf{R}_{c_i}^{w},\mathbf{t}_{c_i}^{w}}{min}\left\{ {{\sum}_{i=1}^M}{{\sum}_{j=1}^N}||\begin{bmatrix} \alpha_i\\\beta_i\\\gamma_i\end{bmatrix}-\frac{ \mathbf{R}_{c_j}^{c_i}\mathbf{p}_j+\mathbf{t}_{c_j}^{c_i}}{||\mathbf{R}_{c_j}^{c_i} \mathbf{p}_j+\mathbf{t}_{c_j}^{c_i}||_2}||^2\right\},
+\end{equation}`$
+
+**Code:** 
+```
+bool GlobalSFM::construct(int frame_num, Quaterniond *q, Vector3d *T, int l,
+						  const Matrix3d relative_R, const Vector3d relative_T,
+						  vector<SFMFeature> &sfm_f, map<int, Vector3d> &sfm_tracked_points)
+```
+
+
 # Optimization after initialization for Large FoV camera
-* **Visual measurement** residual
+## * Visual measurement residual
 
 $`\begin{equation}
 \textbf{r}_c\left( \hat{\mathbf{z}}_l^{c_j},\chi \right)=\left[
@@ -141,8 +160,33 @@ $`\begin{equation}
 & + {\textbf{p}_{c}^b} \bigg)+{\textbf{p}_{b_i}^w}-{\textbf{p}_{b_j}^w} \bigg)-{\textbf{p}_c^b} \bigg),
 \end{aligned}
 \end{equation}`$
-* Inertial Measurement Unit(IMU) residual
-* Marginalized residual
+
+**Code without $t_d$ optimization::** 
+```
+ProjectionFactor::ProjectionFactor(const Eigen::Vector3d &_pts_i, const Eigen::Vector3d &_pts_j) : pts_i(_pts_i), pts_j(_pts_j)
+```
+
+**Code with $t_d$ optimization:** 
+```
+ProjectionTdFactor::ProjectionTdFactor(const Eigen::Vector3d &_pts_i, const Eigen::Vector3d &_pts_j,
+                                       const Eigen::Vector3d &_velocity_i, const Eigen::Vector3d &_velocity_j,
+                                       const double _td_i, const double _td_j, const double _row_i, const double _row_j, int _track_size) : pts_i(_pts_i), pts_j(_pts_j),
+                                                                                                                                            td_i(_td_i), td_j(_td_j), track_size(_track_size)
+```
+
+## * Inertial Measurement Unit(IMU) residual
+
+**Code:** 
+```
+ IntegrationBase(const Eigen::Vector3d &_acc_0, const Eigen::Vector3d &_gyr_0,
+                    const Eigen::Vector3d &_linearized_ba, const Eigen::Vector3d &_linearized_bg)
+        : acc_0{_acc_0}, gyr_0{_gyr_0}, linearized_acc{_acc_0}, linearized_gyr{_gyr_0},
+          linearized_ba{_linearized_ba}, linearized_bg{_linearized_bg},
+            jacobian{Eigen::Matrix<double, 15, 15>::Identity()}, covariance{Eigen::Matrix<double, 15, 15>::Zero()},
+          sum_dt{0.0}, delta_p{Eigen::Vector3d::Zero()}, delta_q{Eigen::Quaterniond::Identity()}, delta_v{Eigen::Vector3d::Zero()}
+
+```
+## * Marginalized residual
 
 
 
