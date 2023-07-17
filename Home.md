@@ -188,6 +188,11 @@ ProjectionTdFactor::ProjectionTdFactor(const Eigen::Vector3d &_pts_i, const Eige
 ```
 ## * Marginalized residual
 
+**Code:** 
+
+```
+void MarginalizationInfo::addResidualBlockInfo(ResidualBlockInfo *residual_block_info)
+```
 
 
  <!--# Code documentation-->
