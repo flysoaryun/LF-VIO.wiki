@@ -69,6 +69,8 @@ $`\left[ \textbf{u} \right]_\times\textbf{P}\textbf{X}=0 \Rightarrow \begin{bmat
 $`\left\{\begin{matrix}\left(\beta\textbf{P}_3-\gamma\textbf{P}_2 \right)\textbf{X}=0\\ \left(\gamma\textbf{P}_1-\alpha\textbf{P}_3 \right)\textbf{X}=0\\ \left(\alpha\textbf{P}_2-\gamma\textbf{P}_1 \right)\textbf{X}=0 \end{matrix}\right.`$
 Since the first two formulas can lead to the third formula, **a point** has **two equations**.
 
+Therefore, there are **four equation**s in the **two-point triangulation** process, and we use the **SVD method** to solve the three-dimensional coordinates to solve the $`\textbf{A}\textbf{X}=0`$ problem.
+
 **Code:** 
 
 ```
