@@ -128,6 +128,8 @@ Input: $N$ pairs of $`\begin{bmatrix} \alpha \\\beta \\\gamma \end{bmatrix}`$ an
 
 Output: $`\mathbf{R}`$ and $`\mathbf{t}`$
 
+In our paper, we use EPnP method to slove PnP problem.
+
 **Code:** 
 ```
 double PnpSolver::compute_pose(Eigen::Matrix3d &R, Eigen::Vector3d &T)
