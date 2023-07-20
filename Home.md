@@ -97,7 +97,7 @@ int MotionEstimator::recoverPose(Eigen::Matrix3d E, vector<Eigen::Vector3d> _poi
 ## * Triangulation problem
 ![epipolarv2](https://github.com/flysoaryun/LF-VIO/assets/36565779/d0e51450-fcc5-49c0-95d1-8ba88ceefd0b)
 
-$`\lambda\begin{bmatrix} \alpha \\ \beta \\ \gamma\ \end{bmatrix}=\left[ R|t \right]\begin{bmatrix} x\\y\\z\\1 \end{bmatrix}`$
+$`\lambda\begin{bmatrix} \alpha \\ \beta \\ \gamma\ \end{bmatrix}=\left[ \mathbf{R}|\mathbf{t} \right]\begin{bmatrix} x\\y\\z\\1 \end{bmatrix}`$
 
 let $`\textbf{u}=\begin{bmatrix} \alpha \\ \beta \\ \gamma\ \end{bmatrix}`$,$`\textbf{X}=\begin{bmatrix} x\\y\\z\\1 \end{bmatrix}`$
 
@@ -121,11 +121,25 @@ void MotionEstimator::triangulatePoint(Eigen::Matrix<double, 3, 4> &Pose0, Eigen
 **Output:** point_3d
 
 ## * Perspective-n-Point(PnP) problem
-......
+$`\lambda\begin{bmatrix} u\\v\\1 \end{bmatrix}=\left[ \mathbf{R}|\mathbf{t} \right]\begin{bmatrix} x\\y\\z\\1 \end{bmatrix}\\ 
+`$
+
+Input: $N$ pairs of $`\begin{bmatrix} u\\v\\1 \end{bmatrix}`$ and $`\begin{bmatrix} x\\y\\z\\1 \end{bmatrix}`$
+
+Output: $`\mathbf{R}`$ and $`\mathbf{t}`$
 
 **Code:** 
 ```
 double PnpSolver::compute_pose(Eigen::Matrix3d &R, Eigen::Vector3d &T)
+```
+
+## * Anothor problem(1)
+
+$`\min_{\delta b_w}{\sum_{k\in all\_frame}{||{q^{c_{0}}_{b_{k+1}}}^{-1}\otimes q^{c_{0}}_{b_{k}}\otimes \gamma^{b_{k}}_{b_{k+1}}-\begin{bmatrix} 1\\0\\0\\0 \end{bmatrix}||}}^2`$
+
+**Code:** 
+```
+void solveGyroscopeBias(map<double, ImageFrame> &all_image_frame, Vector3d* Bgs)
 ```
 
 ## * Vision only SFM problem
