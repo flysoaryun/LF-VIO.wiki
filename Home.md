@@ -128,7 +128,7 @@ Input: $N$ pairs of $`\begin{bmatrix} \alpha \\\beta \\\gamma \end{bmatrix}`$ an
 
 Output: $`\mathbf{R}`$ and $`\mathbf{t}`$
 
-In our paper, we use EPnP method to slove PnP problem.
+In our paper, we use **EPnP method** to slove PnP problem.
 
 **Code:** 
 ```
