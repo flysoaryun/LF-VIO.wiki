@@ -133,9 +133,9 @@ Output: $`\mathbf{R}`$ and $`\mathbf{t}`$
 double PnpSolver::compute_pose(Eigen::Matrix3d &R, Eigen::Vector3d &T)
 ```
 
-## * Anothor problem(1)
+## * Solve gyroscope bias
 
-Solve gyroscope bias:
+**Problem formulation:** 
 
 $`\min_{\delta b_w}{\sum_{k\in all\_frame}{||{q^{c_{0}}_{b_{k+1}}}^{-1}\otimes q^{c_{0}}_{b_{k}}\otimes \gamma^{b_{k}}_{b_{k+1}}-\begin{bmatrix} 1\\0\\0\\0 \end{bmatrix}||}}^2`$
 
