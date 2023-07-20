@@ -121,10 +121,10 @@ void MotionEstimator::triangulatePoint(Eigen::Matrix<double, 3, 4> &Pose0, Eigen
 **Output:** point_3d
 
 ## * Perspective-n-Point(PnP) problem
-$`\lambda\begin{bmatrix} u\\v\\1 \end{bmatrix}=\left[ \mathbf{R}|\mathbf{t} \right]\begin{bmatrix} x\\y\\z\\1 \end{bmatrix}\\ 
+$`\lambda\begin{bmatrix} \alpha_1 \\\beta_1 \\\gamma_1 \end{bmatrix}=\left[ \mathbf{R}|\mathbf{t} \right]\begin{bmatrix} x\\y\\z\\1 \end{bmatrix}\\ 
 `$
 
-Input: $N$ pairs of $`\begin{bmatrix} u\\v\\1 \end{bmatrix}`$ and $`\begin{bmatrix} x\\y\\z\\1 \end{bmatrix}`$
+Input: $N$ pairs of $`\begin{bmatrix} \alpha_1 \\\beta_1 \\\gamma_1 \end{bmatrix}`$ and $`\begin{bmatrix} x\\y\\z\\1 \end{bmatrix}`$
 
 Output: $`\mathbf{R}`$ and $`\mathbf{t}`$
 
